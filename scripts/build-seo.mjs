@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import ts from 'typescript'
+import { render } from '../.prerender/entry-server.js'
 
 // Reuse the route catalog and translated metadata used by the React pages.
 async function loadSource(path) {
@@ -38,6 +39,7 @@ for (const [locale, dictionary] of Object.entries({ it, en })) {
       .replace(/(<meta property="og:title" content=")[^"]*("\s*\/?>)/, (_, before, after) => `${before}${escape(metaTitle)}${after}`)
       .replace(/(<meta\s+property="og:description"\s+content=")[^"]*("\s*\/?>)/, (_, before, after) => `${before}${escape(metaDesc)}${after}`)
       .replace('</head>', `    ${links}\n  </head>`)
+      .replace('<div id="root"></div>', () => `<div id="root">${render(path)}</div>`)
     const output = resolve('dist', `.${path}`, 'index.html')
     await mkdir(dirname(output), { recursive: true })
     await writeFile(output, html)
@@ -45,4 +47,4 @@ for (const [locale, dictionary] of Object.entries({ it, en })) {
   }
 }
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`)
-console.log(`Generated ${entries.length} localized HTML heads and reciprocal sitemap entries.`)
+console.log(`Generated ${entries.length} complete localized HTML pages and reciprocal sitemap entries.`)
