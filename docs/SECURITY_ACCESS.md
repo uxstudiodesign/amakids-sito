@@ -1,0 +1,17 @@
+# Gestione delle credenziali
+
+Le istruzioni pubbliche contengono esclusivamente regole generiche. Il perimetro degli ambienti, i mapping degli accessi e le evidenze operative sono conservati nel registro privato del titolare. Questa pagina non contiene account, identificativi di infrastruttura o valori e non attesta migrazione o rotazione complete.
+
+<!-- securityops-ai-access:start -->
+## Regole persistenti per IA e strumenti — 2 dicembre 2026
+
+- La scheda sopra descrive il perimetro verificato, non una migrazione implicita di ogni ambiente. Produzione, staging, sviluppo, CI e accessi amministrativi sono consumatori distinti. Non assumere che un env locale sia già stato migrato perché la produzione usa OpenBao.
+- Regia sul Mac di Luca: `~/Developer/SecurityOps`. Prima di operare leggere `AGENTS.md`, `docs/AI_ACCESS.md`, `docs/STATUS.md` e la scheda di migrazione pertinente. Un altro computer deve avere una copia verificata di SecurityOps e l'accesso autorizzato; l'assenza del percorso non autorizza a ricavare chiavi dalla chat o da un altro progetto.
+- Istruzioni, memory, knowledge, esempi e manifest contengono solo nomi e riferimenti mount/path/field, mai valori, token o password. Non eseguire comandi che riversano risposte segrete nei log della IA. Preferire un'operazione controllata che usa il segreto e restituisce un esito redatto.
+- Identità umana nominativa con MFA e sessione breve; per runtime/CI un'identità distinta con policy del consumatore, senza token amministrativo o di recupero. Non aggirare MFA scaduta, rifiuti di accesso o controlli automatici. L'accesso a OpenBao non è autorizzazione a pubblicare, ruotare o modificare sistemi estranei al compito.
+- Locale: usare `tools/bao_run.py` di SecurityOps soltanto con un manifest approvato per progetto/ambiente e accesso TLS verificato; lo strumento inietta nel singolo processo senza scrivere un dotenv e senza inoltrare il token OpenBao al figlio. Lo strumento esiste, ma la sua presenza non prova che il manifest di questo progetto o tutti gli script siano stati migrati. Il processo figlio può leggere i propri segreti: non autorizza qualsiasi comando arbitrario.
+- `.env` e `.env.example` finali possono conservare configurazione non segreta e placeholder. Segreti reali si rimuovono soltanto dopo custodia, migrazione e collaudo di tutti i consumatori interessati. Conservare separatamente dati pubblici (URL e chiavi publishable/anon effettivamente pubbliche) e chiavi private; non ricreare copie operative quando manca l'accesso.
+- Un provider può avere più token minimi per zone, funzioni, clienti e ambienti. La stessa identità realmente condivisa ha un riferimento canonico e consumatori espliciti; non copiarne il valore in più percorsi o distribuire una chiave amministrativa universale. Non unificare identità solo perché i valori coincidono.
+- Rotazione: nuova credenziale, verifica provider, salvataggio, aggiornamento di tutti i consumatori, riavvio/deploy dove necessario, verifica funzionale, revoca della vecchia e prova di rifiuto, infine pulizia delle copie. Le chiavi che cifrano dati richiedono anche ricifratura e piano per i backup.
+- Se OpenBao non è disponibile o il percorso non è autorizzato, interrompere la sola operazione dipendente e riportare la causa; niente fallback a root, a produzione o a una vecchia chiave. Non dichiarare completate rotazione, pulizia o conformità SOC 2 sulla base della sola custodia.
+<!-- securityops-ai-access:end -->
