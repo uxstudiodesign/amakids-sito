@@ -1,13 +1,13 @@
 // Dizionario italiano — fonte di verità per la forma del Dictionary.
 // I testi UFFICIALI vengono dal documento di presentazione (Amakids Manifesto.pdf);
-// storia, neurodivergenza e "perché socio" sono bozze da far validare.
+// storia e neurodivergenza sono bozze da far validare.
 
 export const it = {
   nav: {
     home: 'Home',
     chiSiamo: 'Chi siamo',
     manifesto: 'Il Manifesto',
-    diventaSocio: 'Diventa socio',
+    sostieni: 'Sostieni Ama Kids',
     contatti: 'Contatti',
     privacy: 'Privacy policy',
     contattaci: 'Contattaci',
@@ -16,24 +16,25 @@ export const it = {
     saltaContenuto: 'Salta al contenuto',
     navPrincipale: 'Navigazione principale',
     logoLabel: 'Ama Kids APS — vai alla home',
-    cambiaLingua: 'Read this site in English',
-    linguaBreve: 'EN',
+    lingua: 'Lingua',
   },
   footer: {
     esplora: 'Esplora',
     contatti: 'Contatti',
+    statuto: 'Statuto (PDF)',
     pagineSito: 'Pagine del sito',
     aps: 'Associazione di Promozione Sociale',
     codFisc: 'Cod. Fisc.',
     claim: 'Per ogni bambino, per ogni famiglia',
   },
   home: {
-    metaTitle: 'Ama Kids APS — Associazione per bambini neurodivergenti e famiglie a Messina',
+    metaTitle: 'Ama Kids APS — Famiglie, disabilità e neurodivergenza a Messina',
     metaDesc:
-      'Ama Kids APS supporta bambini con neurodivergenze e le loro famiglie a Messina: ascolto, orientamento, inclusione e collaborazione con il territorio.',
+      'Ama Kids APS accompagna le famiglie di bambini con disabilità o neurodivergenti a Messina, con ascolto, orientamento e attività per l’inclusione.',
     heroClaim: 'Per ogni bambino, per ogni famiglia',
+    heroIntro: 'Associazione di promozione sociale senza scopo di lucro, nata per accompagnare',
     heroSottotitolo:
-      'Associazione di promozione sociale senza scopo di lucro, nata per accompagnare bambini con neurodivergenze e le loro famiglie in un percorso di crescita fondato su ascolto, orientamento, inclusione e collaborazione con il territorio.',
+      'le famiglie di bambini con disabilità o neurodivergenti, in un percorso di crescita fondato su ascolto, orientamento, inclusione e collaborazione con il territorio.',
     logoAlt: 'Logo di Ama Kids APS',
     ctaContatti: 'Contattaci',
     ctaManifesto: 'Leggi il Manifesto',
@@ -70,9 +71,8 @@ export const it = {
       'Ama Kids è quella sensazione di speranza che nasce quando una famiglia smette di sentirsi sola. È nata dal percorso di una famiglia di Messina e dal desiderio di trasformare quell’esperienza in un aiuto concreto per tutte le altre.',
     storiaLink: 'Scopri chi siamo →',
     aiutoTitolo: 'Come aiutarci',
-    socioTitolo: 'Diventa socio',
-    socioTesto: "Unisciti all'associazione: ogni adesione rende la nostra voce più forte.",
-    socioCta: 'Scopri come iscriverti',
+    sostieniTesto: 'Con una donazione libera ci aiuti a offrire ascolto e orientamento alle famiglie.',
+    sostieniCta: 'Scopri come donare',
     contattoTitolo: 'Contattaci',
     contattoTesto:
       'Hai una domanda o vuoi collaborare? Scrivici: ti rispondiamo in 2-3 giorni lavorativi.',
@@ -114,7 +114,7 @@ export const it = {
     titoloPre: 'Per ogni bambino, ',
     titoloEm: 'per ogni famiglia.',
     intro:
-      'Associazione di promozione sociale senza scopo di lucro, nata per accompagnare bambini con neurodivergenze e le loro famiglie in un percorso di crescita fondato su ascolto, orientamento, inclusione e collaborazione con il territorio.',
+      'Associazione di promozione sociale senza scopo di lucro, nata per accompagnare le famiglie di bambini con disabilità o neurodivergenti, in un percorso di crescita fondato su ascolto, orientamento, inclusione e collaborazione con il territorio.',
     chiSiamoTag: 'Chi siamo',
     centroTitolo: 'Il bambino al centro',
     centro: [
@@ -197,51 +197,18 @@ export const it = {
       'La versione integrale del documento di presentazione di Ama Kids APS, impaginata e pronta da leggere o stampare.',
     downloadEtichetta: 'Scarica il PDF',
   },
-  socio: {
-    metaTitle: 'Diventa socio — Ama Kids APS',
-    metaDesc:
-      'Come diventare socio di Ama Kids APS: perché aderire, i tre passaggi per iscriversi e la domanda di ammissione da scaricare.',
-    tag: 'Diventa socio',
-    titolo: 'Unisciti alla comunità Ama Kids',
-    percheTitolo: 'Perché diventare socio',
-    perche: [
-      'Diventare socio di Ama Kids APS significa entrare a far parte di una comunità che mette il bambino al centro e lavora, in rete con scuola, servizi e istituzioni, per un’inclusione concreta e significativa.',
-      'Come socio contribuisci a rendere possibili le attività dell’associazione: gli spazi di accoglienza, i momenti formativi, i percorsi di orientamento e le azioni di raccordo sul territorio. Partecipi alla vita associativa, alle assemblee e alle iniziative.',
-      'Con la domanda di ammissione dichiari di aver preso visione dello Statuto, di condividerne le finalità istituzionali e i valori, e di impegnarti al versamento della quota associativa annuale stabilita dal Consiglio Direttivo.',
-      'Possono aderire anche i minorenni, con la firma di un genitore o del tutore legale. Ogni adesione è una voce in più: e ogni voce in più rende la nostra più forte.',
-    ],
-    comeTitolo: 'Come funziona',
-    step: [
-      {
-        titolo: 'Scarica e compila la domanda',
-        testo: 'Scarica il modulo di ammissione in PDF e compilalo in ogni sua parte.',
-      },
-      {
-        titolo: 'Versa la quota e invia la domanda',
-        testo:
-          'Versa la quota associativa di € 20,00 tramite bonifico. Invia la domanda compilata e firmata in PDF ad amministrazione@amakidsaps.it, allegando la ricevuta del bonifico.',
-      },
-      {
-        titolo: 'Il Consiglio Direttivo delibera',
-        testo: "Il Consiglio esamina la domanda e ti comunica l'esito. Da quel momento sei dei nostri.",
-      },
-    ],
-    moduloHeading: 'Documenti per iscriversi',
-    moduloTitolo: 'Domanda di Ammissione',
-    moduloDesc: "Il modulo ufficiale per richiedere l'iscrizione come socio di Ama Kids APS.",
-    moduloEtichetta: 'Scarica il PDF',
-    statutoTitolo: "Statuto dell'Associazione",
-    statutoDesc:
-      "Il regolamento fondamentale di Ama Kids APS: natura giuridica, scopi, diritti e doveri dei soci, organi sociali. Da leggere prima di presentare la domanda.",
-    statutoEtichetta: 'Scarica il PDF',
-    quotaLabel: 'Quota associativa:',
-    quota:
-      "€ 20,00 per l’anno associativo 2026, da versare tramite bonifico.",
-    pagamentoTitolo: 'Coordinate per il bonifico',
-    intestatarioLabel: 'Intestatario',
+  sostieni: {
+    metaTitle: 'Sostieni Ama Kids APS — Donazione libera',
+    metaDesc: 'Sostieni le attività di Ama Kids APS a Messina con una donazione libera. Scegli tu quanto donare e usa l’IBAN e la causale per il bonifico.',
+    tag: 'Donazione libera',
+    titolo: 'Sostieni Ama Kids',
+    intro: 'Con il tuo aiuto possiamo ascoltare le famiglie, orientarle tra i servizi del territorio e favorire il dialogo con la scuola.',
+    comeTitolo: 'Dona con un bonifico',
+    istruzioni: 'Scegli tu l’importo. Per donare ad Ama Kids APS basta un bonifico, senza iscrizione né moduli da compilare.',
     causaleLabel: 'Causale',
-    ricevuta: 'Allega la ricevuta del bonifico alla domanda di ammissione compilata e firmata e invia tutto via email ad amministrazione@amakidsaps.it.',
-    cta: 'Chiedici come iscriverti',
+    copia: 'Copia IBAN',
+    copiato: 'IBAN copiato',
+    erroreCopia: 'Seleziona l’IBAN e copialo manualmente.',
   },
   contatti: {
     metaTitle: 'Contatti — Ama Kids APS',
@@ -267,7 +234,7 @@ export const it = {
     oggettoPlaceholder: 'Scegli un oggetto…',
     oggetti: [
       'Informazioni generali',
-      'Richiesta iscrizione socio',
+      'Donazioni',
       'Collaborazioni e volontariato',
       'Altro',
     ],

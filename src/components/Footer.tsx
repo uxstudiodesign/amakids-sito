@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
-import { ROUTES, SITE } from '../content/site'
+import { PDF_FILES, ROUTES, SITE } from '../content/site'
 import { useI18n } from '../i18n'
 import SepLine from './SepLine'
 
@@ -11,7 +11,7 @@ export default function Footer() {
     { label: t.nav.home, to: ROUTES.home },
     { label: t.nav.chiSiamo, to: ROUTES.chiSiamo },
     { label: t.nav.manifesto, to: ROUTES.manifesto },
-    { label: t.nav.diventaSocio, to: ROUTES.diventaSocio },
+    { label: t.nav.sostieni, to: ROUTES.sostieni },
     { label: t.nav.contatti, to: ROUTES.contatti },
     { label: t.nav.privacy, to: ROUTES.privacy },
   ]
@@ -53,6 +53,11 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a href={PDF_FILES.statuto} className="underline-offset-4 hover:underline">
+                {t.footer.statuto}
+              </a>
+            </li>
           </ul>
         </nav>
 

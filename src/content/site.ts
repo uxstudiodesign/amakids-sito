@@ -21,7 +21,6 @@ export const WEB3FORMS = {
 
 export const PDF_FILES = {
   manifesto: '/docs/manifesto-amakids.pdf',
-  domandaAmmissione: '/docs/domanda-ammissione-amakids.pdf',
   statuto: '/docs/statuto-amakids.pdf',
 } as const
 
@@ -30,14 +29,12 @@ export const ROUTES = {
   home: '/',
   chiSiamo: '/chi-siamo',
   manifesto: '/manifesto',
-  diventaSocio: '/diventa-socio',
+  sostieni: '/sostieni',
   contatti: '/contatti',
   privacy: '/privacy',
 } as const
 
-export const MEMBERSHIP_PAYMENT = {
-  accountHolder: 'AMA KIDS APS',
+export const DONATION = {
   iban: 'IT80S0303216500010001256777',
-  bic: 'BACRIT21443',
-  reference: 'Quota associativa 2026 Nome e Cognome',
+  reference: 'Donazione libera Ama Kids APS',
 } as const

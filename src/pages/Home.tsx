@@ -30,7 +30,10 @@ export default function Home() {
           <h1 className="max-w-3xl text-4xl font-black text-teal-scuro sm:text-5xl">
             {t.home.heroClaim}
           </h1>
-          <p className="max-w-2xl text-lg text-grigio">{t.home.heroSottotitolo}</p>
+          <p className="max-w-3xl text-pretty text-lg text-grigio">
+            {t.home.heroIntro}{' '}
+            <span className="lg:block">{t.home.heroSottotitolo}</span>
+          </p>
           <div className="mt-2 flex flex-wrap justify-center gap-4">
             <CTAButton to={path(ROUTES.contatti)}>{t.home.ctaContatti}</CTAButton>
             <CTAButton to={path(ROUTES.manifesto)} variante="secondario">
@@ -90,14 +93,14 @@ export default function Home() {
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             <div className="rounded-2xl bg-bianco/10 p-8">
               <HandHeart aria-hidden="true" className="h-10 w-10 text-verde-chiaro" />
-              <h3 className="mt-4 text-2xl font-extrabold">{t.home.socioTitolo}</h3>
-              <p className="mt-2 text-grigio-ch">{t.home.socioTesto}</p>
+              <h3 className="mt-4 text-2xl font-extrabold">{t.nav.sostieni}</h3>
+              <p className="mt-2 text-grigio-ch">{t.home.sostieniTesto}</p>
               <p className="mt-6">
                 <Link
-                  to={path(ROUTES.diventaSocio)}
+                  to={path(ROUTES.sostieni)}
                   className="inline-flex min-h-11 items-center rounded-full bg-verde px-6 py-3 font-(family-name:--font-display) font-bold text-nero-soft transition-colors hover:bg-verde-chiaro"
                 >
-                  {t.home.socioCta}
+                  {t.home.sostieniCta}
                 </Link>
               </p>
             </div>

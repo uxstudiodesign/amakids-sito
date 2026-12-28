@@ -1,20 +1,54 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { Globe, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { ROUTES } from '../content/site'
 import { useI18n } from '../i18n'
+
+function SelettoreLingua() {
+  const { locale, t, percorsoAltraLingua } = useI18n()
+
+  return (
+    <div
+      role="group"
+      aria-label={t.nav.lingua}
+      className="inline-flex items-center rounded-full border-2 border-teal-medio/40 font-(family-name:--font-display) font-bold"
+    >
+      {(['it', 'en'] as const).map((lingua) => {
+        const nome = lingua === 'it' ? 'Italiano' : 'English'
+        const stile = 'inline-flex h-11 w-11 items-center justify-center rounded-full'
+        return lingua === locale ? (
+          <span key={lingua} aria-current="true" lang={lingua} className={stile + ' bg-teal-scuro text-bianco'}>
+            <span aria-hidden="true">{lingua.toUpperCase()}</span>
+            <span className="sr-only">{nome}</span>
+          </span>
+        ) : (
+          <Link
+            key={lingua}
+            to={percorsoAltraLingua}
+            lang={lingua}
+            hrefLang={lingua}
+            aria-label={nome}
+            className={stile + ' text-teal-scuro hover:bg-grigio-ch'}
+          >
+            {lingua.toUpperCase()}
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
 
 export default function Header() {
   const [menuAperto, setMenuAperto] = useState(false)
   const { pathname } = useLocation()
   const menuButtonRef = useRef<HTMLButtonElement>(null)
-  const { t, path, percorsoAltraLingua } = useI18n()
+  const { t, path } = useI18n()
 
   const navItems = [
     { label: t.nav.home, to: ROUTES.home },
     { label: t.nav.chiSiamo, to: ROUTES.chiSiamo },
     { label: t.nav.manifesto, to: ROUTES.manifesto },
-    { label: t.nav.diventaSocio, to: ROUTES.diventaSocio },
+    { label: t.nav.sostieni, to: ROUTES.sostieni },
     { label: t.nav.contatti, to: ROUTES.contatti },
   ]
 
@@ -37,7 +71,7 @@ export default function Header() {
   }, [menuAperto])
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-md px-3 py-2 font-(family-name:--font-display) font-bold transition-colors ${
+    `rounded-md px-1.5 py-2 min-[1120px]:px-3 font-(family-name:--font-display) font-bold transition-colors ${
       isActive
         ? 'text-teal-scuro underline decoration-verde decoration-4 underline-offset-8'
         : 'text-grigio hover:text-teal-scuro'
@@ -71,14 +105,9 @@ export default function Header() {
           >
             {t.nav.contattaci}
           </Link>
-          <Link
-            to={percorsoAltraLingua}
-            aria-label={t.nav.cambiaLingua}
-            className="ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-teal-medio/40 px-3.5 py-2 font-(family-name:--font-display) font-bold text-teal-scuro transition-colors hover:border-verde"
-          >
-            <Globe aria-hidden="true" className="h-4 w-4" />
-            {t.nav.linguaBreve}
-          </Link>
+          <div className="ml-2">
+            <SelettoreLingua />
+          </div>
         </nav>
 
         <button
@@ -98,7 +127,7 @@ export default function Header() {
         <nav
           id="menu-mobile"
           aria-label={t.nav.navPrincipale}
-          className="border-t border-grigio-ch bg-bianco px-4 pb-6 pt-2 lg:hidden"
+          className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-grigio-ch bg-bianco px-4 pb-6 pt-2 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
             {navItems.map((item) => (
@@ -116,14 +145,8 @@ export default function Header() {
                 </NavLink>
               </li>
             ))}
-            <li>
-              <Link
-                to={percorsoAltraLingua}
-                className="flex items-center gap-2 rounded-md px-3 py-3 font-(family-name:--font-display) text-lg font-bold text-grigio"
-              >
-                <Globe aria-hidden="true" className="h-5 w-5" />
-                {t.nav.cambiaLingua}
-              </Link>
+            <li className="mt-2">
+              <SelettoreLingua />
             </li>
             <li className="mt-3">
               <Link

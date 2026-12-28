@@ -14,7 +14,7 @@ export default function Contatti() {
 
   const [searchParams] = useSearchParams()
   const oggettoIniziale =
-    searchParams.get('oggetto') === 'iscrizione' ? t.form.oggetti[1] : undefined
+    searchParams.get('oggetto') === 'donazioni' ? t.form.oggetti[1] : undefined
 
   return (
     <>

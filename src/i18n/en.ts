@@ -1,7 +1,7 @@
 import type { Dictionary } from './index'
 
 // English dictionary — translation of the official presentation document
-// and site copy. Draft sections (story, neurodivergence, membership pitch)
+// and site copy. Draft sections (story, neurodivergence)
 // mirror the Italian drafts pending validation by the association.
 
 export const en: Dictionary = {
@@ -9,7 +9,7 @@ export const en: Dictionary = {
     home: 'Home',
     chiSiamo: 'About us',
     manifesto: 'The Manifesto',
-    diventaSocio: 'Become a member',
+    sostieni: 'Support Ama Kids',
     contatti: 'Contact',
     privacy: 'Privacy policy',
     contattaci: 'Contact us',
@@ -18,24 +18,25 @@ export const en: Dictionary = {
     saltaContenuto: 'Skip to content',
     navPrincipale: 'Main navigation',
     logoLabel: 'Ama Kids APS — go to homepage',
-    cambiaLingua: 'Leggi questo sito in italiano',
-    linguaBreve: 'IT',
+    lingua: 'Language',
   },
   footer: {
     esplora: 'Explore',
     contatti: 'Contact',
+    statuto: 'Statute (PDF in Italian)',
     pagineSito: 'Site pages',
     aps: 'Social Promotion Association (APS)',
     codFisc: 'Tax code',
     claim: 'For every child, for every family',
   },
   home: {
-    metaTitle: 'Ama Kids APS — Association for neurodivergent children and families in Messina',
+    metaTitle: 'Ama Kids APS — Families, disability and neurodivergence in Messina',
     metaDesc:
-      'Ama Kids APS supports children with neurodivergences and their families in Messina: listening, guidance, inclusion and collaboration with the local community.',
+      'Ama Kids APS supports families of children who have disabilities or are neurodivergent in Messina. We offer a listening ear, guidance and support for inclusion.',
     heroClaim: 'For every child, for every family',
+    heroIntro: 'Ama Kids APS is a non-profit association that supports',
     heroSottotitolo:
-      'A non-profit social promotion association, founded to accompany children with neurodivergences and their families along a path of growth built on listening, guidance, inclusion and collaboration with the local community.',
+      'families of children who have disabilities or are neurodivergent. We listen, offer guidance and work with the local community to help every child grow and feel included.',
     logoAlt: 'Ama Kids APS logo',
     ctaContatti: 'Contact us',
     ctaManifesto: 'Read the Manifesto',
@@ -72,9 +73,8 @@ export const en: Dictionary = {
       'Ama Kids is that feeling of hope that arises when a family stops feeling alone. It was born from the journey of a family in Messina and the desire to turn that experience into concrete help for all the others.',
     storiaLink: 'Learn more about us →',
     aiutoTitolo: 'How to help us',
-    socioTitolo: 'Become a member',
-    socioTesto: 'Join the association: every new member makes our voice stronger.',
-    socioCta: 'Find out how to join',
+    sostieniTesto: 'A donation of any amount helps us offer families a listening ear and guidance.',
+    sostieniCta: 'How to donate',
     contattoTitolo: 'Contact us',
     contattoTesto:
       'Have a question or want to collaborate? Write to us: we reply within 2-3 working days.',
@@ -116,7 +116,7 @@ export const en: Dictionary = {
     titoloPre: 'For every child, ',
     titoloEm: 'for every family.',
     intro:
-      'A non-profit social promotion association, founded to accompany children with neurodivergences and their families along a path of growth built on listening, guidance, inclusion and collaboration with the local community.',
+      'Ama Kids APS is a non-profit association that supports families of children who have disabilities or are neurodivergent. We listen, offer guidance and work with the local community to help every child grow and feel included.',
     chiSiamoTag: 'Who we are',
     centroTitolo: 'The child at the centre',
     centro: [
@@ -199,51 +199,18 @@ export const en: Dictionary = {
       'The complete Ama Kids APS presentation document (in Italian), laid out and ready to read or print.',
     downloadEtichetta: 'Download the PDF',
   },
-  socio: {
-    metaTitle: 'Become a member — Ama Kids APS',
-    metaDesc:
-      'How to become a member of Ama Kids APS: why join, the three steps to sign up, and the membership application to download.',
-    tag: 'Become a member',
-    titolo: 'Join the Ama Kids community',
-    percheTitolo: 'Why become a member',
-    perche: [
-      'Becoming a member of Ama Kids APS means joining a community that puts the child at the centre and works — in a network with schools, services and institutions — for concrete, meaningful inclusion.',
-      'As a member you help make the association’s activities possible: welcoming spaces, training moments, guidance pathways and coordination initiatives in the community. You take part in the association’s life, assemblies and events.',
-      'With the membership application you declare that you have read the Statute, that you share its institutional aims and values, and that you commit to paying the annual membership fee set by the Board of Directors.',
-      'Minors can also join, with the signature of a parent or legal guardian. Every new member is one more voice: and every extra voice makes ours stronger.',
-    ],
-    comeTitolo: 'How it works',
-    step: [
-      {
-        titolo: 'Download and fill in the application',
-        testo: 'Download the membership application PDF (in Italian) and fill it in completely.',
-      },
-      {
-        titolo: 'Pay the fee and email your application',
-        testo:
-          'Pay the €20.00 membership fee by bank transfer. Email the completed and signed application PDF to amministrazione@amakidsaps.it, attaching the bank transfer receipt.',
-      },
-      {
-        titolo: 'The Board of Directors decides',
-        testo: 'The Board reviews the application and informs you of the outcome. From that moment, you are one of us.',
-      },
-    ],
-    moduloHeading: 'Membership documents',
-    moduloTitolo: 'Membership Application',
-    moduloDesc: 'The official form (in Italian) to apply for membership of Ama Kids APS.',
-    moduloEtichetta: 'Download the PDF',
-    statutoTitolo: 'Statute of the Association',
-    statutoDesc:
-      'The fundamental rules of Ama Kids APS (in Italian): legal nature, aims, members’ rights and duties, governing bodies. Read it before applying.',
-    statutoEtichetta: 'Download the PDF',
-    quotaLabel: 'Membership fee:',
-    quota:
-      '€20.00 for the 2026 membership year, payable by bank transfer.',
-    pagamentoTitolo: 'Bank transfer details',
-    intestatarioLabel: 'Account holder',
-    causaleLabel: 'Payment reference (replace Nome e Cognome with your full name)',
-    ricevuta: 'Attach the bank transfer receipt to your completed and signed membership application and email both to amministrazione@amakidsaps.it.',
-    cta: 'Ask us how to join',
+  sostieni: {
+    metaTitle: 'Support Ama Kids APS — Make a donation',
+    metaDesc: 'Support the work of Ama Kids APS in Messina with a donation of any amount. Find the IBAN and payment reference for your bank transfer.',
+    tag: 'Make a donation',
+    titolo: 'Support Ama Kids',
+    intro: 'Your donation helps us listen to families, guide them through local services and bring families and schools together.',
+    comeTitolo: 'Donate by bank transfer',
+    istruzioni: 'Choose any amount and make a bank transfer to Ama Kids APS. There’s no need to sign up or fill in any forms.',
+    causaleLabel: 'Payment reference',
+    copia: 'Copy IBAN',
+    copiato: 'IBAN copied',
+    erroreCopia: 'Select the IBAN and copy it manually.',
   },
   contatti: {
     metaTitle: 'Contact — Ama Kids APS',
@@ -269,7 +236,7 @@ export const en: Dictionary = {
     oggettoPlaceholder: 'Choose a subject…',
     oggetti: [
       'General information',
-      'Membership request',
+      'Donations',
       'Collaboration and volunteering',
       'Other',
     ],

@@ -25,7 +25,7 @@ for (const [locale, dictionary] of Object.entries({ it, en })) {
     const english = `${SITE.domain}/en${route === '/' ? '' : route}`
     const path = locale === 'it' ? route : `/en${route === '/' ? '' : route}`
     const canonical = locale === 'it' ? italian : english
-    const { metaTitle, metaDesc } = dictionary[key === 'diventaSocio' ? 'socio' : key]
+    const { metaTitle, metaDesc } = dictionary[key]
     const alternates = [['it', italian], ['en', english], ['x-default', italian]]
     const links = [
       `<link rel="canonical" href="${canonical}" />`,
